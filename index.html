@@ -1,123 +1,219 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sudhansu · ssdalai.in</title>
-  <meta name="description" content="Hello, world. Welcome to Sudhansu’s home on the web.">
-  <link rel="icon" href="sun.svg">
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      color: #182f3e;
-      background: #fff5db;
-      font-family: system-ui, sans-serif;
-    }
-    .page {
-      position: relative;
-      isolation: isolate;
-      overflow: hidden;
-      min-height: 100vh;
-      min-height: 100svh;
-      background: linear-gradient(#f9f8ef 10%, #fff1d5 48%, #ffc392 76%);
-    }
-    header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: clamp(20px, 5vh, 52px) 6vw 0;
-    }
-    .brand, a { display: inline-flex; align-items: center; gap: 9px; }
-    .brand { font-weight: 700; letter-spacing: -.04em; font-size: 20px; }
-    a {
-      min-height: 44px;
-      font-weight: 550;
-      font-size: 15px;
-      color: inherit;
-      text-decoration: none;
-    }
-    a:hover, a:focus-visible { text-decoration: underline; text-underline-offset: 5px; }
-    main { text-align: center; margin: 12svh auto 51svh; padding: 0 16px; }
-    h1 {
-      margin: 0;
-      font: 400 clamp(42px, min(12vw, 15svh), 160px)/1.05 Georgia, serif;
-      letter-spacing: -.065em;
-    }
-    em { font-weight: 400; }
-    p { font-size: clamp(16px, 1.5vw, 21px); line-height: 1.6; margin: 22px 0 0; }
-    .page::before {
-      content: "";
-      position: absolute;
-      z-index: -2;
-      bottom: 28svh;
-      left: 50%;
-      transform: translate(-50%, 50%);
-      width: min(30svh, 48vw);
-      aspect-ratio: 1;
-      border-radius: 50%;
-      background: linear-gradient(#ffad44, #ff7040 55%);
-    }
-    .sea {
-      position: absolute;
-      z-index: -1;
-      bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: max(100%, min(120svh, 290vw));
-      height: 50svh;
-    }
-    @media (max-width: 600px) {
-      main { margin-top: 17svh; }
-      p { max-width: 24ch; margin-inline: auto; text-wrap: balance; }
-    }
-    @media (max-height: 540px) {
-      header { padding-top: 4px; }
-      main { margin-top: 3svh; }
-      p { margin-top: 8px; }
-    }
-  </style>
-</head>
-<body>
-  <div class="page">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sudhansu Sekhar Dalai — Backend Engineer</title>
+    <meta
+      name="description"
+      content="Sudhansu Sekhar Dalai, backend engineer at Accenture. Personal finance tools, image classification research and open-source projects."
+    />
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="site.js"></script>
+  </head>
+  <body id="top">
     <header>
-      <div class="brand"><img src="sun.svg" width="36" height="36" alt="">ssdalai.in</div>
-      <a href="https://github.com/ssdalai">GitHub
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-          <path d="M3 13 13 3M4 3h9v9"/>
+      <a class="logo" href="#top" aria-label="Sudhansu Sekhar Dalai home"
+        >SSD<span>.</span></a
+      >
+      <nav>
+        <a href="#projects">Projects</a><a href="#experience">Experience</a
+        ><a href="#about">About</a>
+      </nav>
+      <button id="theme" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg viewBox="0 0 24 24">
+          <path d="M21 14A9 9 0 0 1 10 3 9.2 9.2 0 1 0 21 14Z" />
         </svg>
-      </a>
+      </button>
+      <a class="contact" href="#contact">Get in touch <b>↗</b></a>
     </header>
     <main>
-      <h1>Hello, <em>world.</em></h1>
-      <p>I’m Sudhansu. Welcome to my corner of the web.</p>
+      <section class="hero">
+        <div class="intro">
+          <div class="label">Backend software engineer</div>
+          <h1>Sudhansu<br />Sekhar Dalai<span>.</span></h1>
+          <p>
+            I build backend systems at <strong>Accenture</strong>. Outside work,
+            I make tools for personal finance and explore computer vision.
+          </p>
+          <div class="actions">
+            <a class="primary" href="#projects">View projects <b>↓</b></a>
+            <a
+              href="https://github.com/ssdalai"
+              aria-label="GitHub"
+              title="GitHub"
+              ><svg viewBox="0 0 24 24" class="filled">
+                <path
+                  d="M12 .8a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.55v-2.15c-3.22.7-3.9-1.36-3.9-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.71 1.25 3.37.96.1-.74.4-1.25.73-1.54-2.57-.3-5.27-1.29-5.27-5.72 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.64 1.59.24 2.77.12 3.06.74.81 1.18 1.84 1.18 3.1 0 4.44-2.71 5.42-5.29 5.71.42.36.79 1.06.79 2.15v3.15c0 .31.21.66.8.55A11.5 11.5 0 0 0 12 .8Z"
+                /></svg
+            ></a>
+            <a
+              href="https://www.linkedin.com/in/ssdalai/"
+              aria-label="LinkedIn"
+              title="LinkedIn"
+              ><svg class="filled" viewBox="0 0 24 24">
+                <path
+                  fill-rule="evenodd"
+                  d="M3 1H21Q23 1 23 3V21Q23 23 21 23H3Q1 23 1 21V3Q1 1 3 1M4.3 9H7.6V20H4.3ZM6 4A1.9 1.9 0 1 0 6 7.8 1.9 1.9 0 1 0 6 4M10 9V20H13.3V14.3C13.3 11 17 10.9 17 14.3V20H20.3V13.4C20.3 7.9 15.3 8 13.2 10.4V9Z"
+                /></svg
+            ></a>
+          </div>
+        </div>
+        <figure>
+          <canvas aria-hidden="true"></canvas>
+          <figcaption>
+            <span id="caption">Fig. 01 / Trefoil</span
+            ><button
+              id="shuffle"
+              aria-label="Change geometric drawing"
+              title="Change drawing"
+            >
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M3 6h3c5 0 7 12 12 12h3m-4-4 4 4-4 4M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-4-4 4 4-4 4"
+                />
+              </svg>
+            </button>
+          </figcaption>
+        </figure>
+      </section>
+      <section id="projects">
+        <div class="heading">
+          <h2>Selected projects<span>.</span></h2>
+          <a href="https://github.com/ssdalai?tab=repositories"
+            >More on GitHub ↗</a
+          >
+        </div>
+        <div class="grid">
+          <article>
+            <div class="art peak">
+              <svg viewBox="0 0 64 50" aria-hidden="true">
+                <path
+                  d="M0 48 28 2H41L13 48ZM21 48 42 14 63 48H49L42 36 34 48Z"
+                /></svg
+              >FolioPeak
+            </div>
+            <h3>FolioPeak</h3>
+            <p>
+              Track net worth across investments by bringing PDF statements,
+              spreadsheets and manual entries into one timeline.
+            </p>
+            <small>React · TypeScript · Express · SQLite</small>
+            <details>
+              <summary>Project notes</summary>
+              <p>
+                Imports start with a preview. The app checks statement totals
+                and flags conflicting snapshots before committing a batch. You
+                can undo a batch later without rebuilding the ledger.
+              </p>
+              <p>Public demo coming soon.</p>
+            </details>
+          </article>
+          <article>
+            <div class="art bond">
+              <i></i><i></i><i></i><strong>Bondbook</strong>
+            </div>
+            <h3>Bondbook</h3>
+            <p>
+              Follow a bond portfolio from purchase to maturity. Compare reports
+              and check interest payments against bank credits.
+            </p>
+            <small>Python · Flask · SQLite</small>
+            <details>
+              <summary>Project notes</summary>
+              <p>
+                A tax entry and a payment can refer to the same interest.
+                Bondbook keeps them separate so a tax report never creates an
+                extra cash receipt. Dated snapshots let you revisit earlier
+                holdings.
+              </p>
+              <p>Public demo coming soon.</p>
+            </details>
+          </article>
+        </div>
+        <a class="row" href="https://github.com/ssdalai/ECG_Classification"
+          ><h3>ECG classification</h3>
+          <small>Signal processing</small><b>↗</b></a
+        >
+        <a class="row" href="https://github.com/ssdalai/Melanoma_Detection"
+          ><h3>Melanoma detection</h3>
+          <small>Computer vision</small><b>↗</b></a
+        >
+      </section>
+      <section id="experience" class="split">
+        <h2>Experience<span>.</span></h2>
+        <div>
+          <small>Accenture · Bengaluru</small>
+          <h3>Senior Analyst</h3>
+          <p>I work on backend software at Accenture.</p>
+          <!-- Add team, dates and public engineering highlights when confirmed. -->
+          <div class="entry">
+            <small> IIT Bhubaneswar · May – July 2023</small>
+            <h3>Deep Learning Research Intern</h3>
+            <p>
+              I implemented a residual neural network for image classification
+              and tested how attention modules changed its accuracy. I also
+              studied melanoma classification using features extracted from skin
+              images.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section id="about" class="split">
+        <div>
+          <h2>About me<span>.</span></h2>
+          <img
+            src="portrait.jpg"
+            width="176"
+            height="176"
+            loading="lazy"
+            alt="Sudhansu Sekhar Dalai"
+          />
+        </div>
+        <div>
+          <p class="lead">
+            I studied electrical engineering at IIT Bhubaneswar. My research
+            there took me from circuits to computer vision.
+          </p>
+          <p>
+            One question I explored was whether a model could identify a defect
+            in concrete it had never seen before. I used CLIP to compare images
+            of faults with written descriptions.
+          </p>
+          <p>
+            I also represented IIT Bhubaneswar at Inter IIT Tech Meet 12.0,
+            placing tenth in Adobe’s Behaviour Simulation Challenge.
+          </p>
+          <details>
+            <summary>Skills and tools</summary>
+            <p>
+              Python, Flask, TypeScript, Node.js, React, SQLite, PyTorch,
+              TensorFlow, OpenCV and Git.
+            </p>
+          </details>
+          <details>
+            <summary>Beyond engineering</summary>
+            <p>
+              At IIT Bhubaneswar, I volunteered as a teacher through Unnat
+              Bharat Abhiyan, joined the Inter-IIT Japanese language program and
+              helped publicise Alma Fiesta.
+            </p>
+          </details>
+        </div>
+      </section>
+      <footer id="contact">
+        <div class="label">Contact</div>
+        <h2>Let’s talk<span>.</span></h2>
+        <div class="links">
+          <a class="primary" href="https://www.linkedin.com/in/ssdalai/"
+            >Connect on LinkedIn <b>↗</b></a
+          ><a href="https://github.com/ssdalai">GitHub ↗</a>
+        </div>
+        <div class="heading">
+          <small>© Sudhansu Sekhar Dalai</small><a href="#top">Back to top ↑</a>
+        </div>
+      </footer>
     </main>
-    <svg class="sea" viewBox="0 0 1440 480" preserveAspectRatio="none" aria-hidden="true">
-      <defs>
-        <linearGradient id="water" x2="0" y2="1">
-          <stop stop-color="#f4b18b"/>
-          <stop offset=".34" stop-color="#b69693"/>
-          <stop offset="1" stop-color="#395972"/>
-        </linearGradient>
-        <path id="bird" d="M0 3Q8 0 13 8Q15 1 25 0" stroke="#243d4e" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-      </defs>
-      <g>
-        <use href="#bird" transform="translate(541 68) rotate(12)"/>
-        <use href="#bird" transform="translate(584 40) scale(.7)"/>
-        <use href="#bird" transform="translate(600 92) rotate(-10) scale(.55)"/>
-      </g>
-      <path fill="#da9480" d="M0 80Q100 60 223 129T403 173Q483 154 572 200L703 240H0ZM1440 45Q1342 60 1271 122T1083 155Q1010 145 948 187T780 240H1440Z"/>
-      <path fill="#a07679" d="M0 102Q97 89 205 156T406 202L612 241H0ZM1440 85Q1350 95 1275 155T1110 193T908 241H1440Z"/>
-      <path fill="#5c596c" d="M0 122Q93 130 169 184T446 242H0ZM1440 137Q1340 128 1260 187T1020 242H1440Z"/>
-      <path fill="url(#water)" d="M0 240H1440V480H0Z"/>
-      <path fill="#ffe1a1" d="M571 240h298l-109 6 60 4-180 3 32-6zM635 260l153-3-37 5 30 2-102 2zM660 275l120-1-59 6zM678 290l95-3-41 6zM628 305l103-4 24 4zM705 315l103 3-84 2zM667 337l68-4-18 5zM701 355l75-3-44 5zM654 375l68-3-32 5z"/>
-      <path fill="none" stroke="#ffe0bf" stroke-width="2" opacity=".55" d="M120 265h184m70 32h123m-97 54h148m316-80h72m103 19h199m-427 46h96m-298 74h86m195-27h234M132 386h134"/>
-      <g transform="translate(900 315)">
-        <path fill="#223b50" d="M-45 0H44L32 11H-32ZM-4-98h3V1h-3z"/>
-        <path fill="#fff4d8" d="M-8-92V-6H-47Q-17-44-8-92ZM4-77 36-7H4Z"/>
-        <path fill="#364c61" opacity=".65" d="M-37 16H41L-10 20 24 25H-24L-4 30-14 59-20 37-8 33-30 24-3 19Z"/>
-      </g>
-    </svg>
-  </div>
-</body>
+  </body>
 </html>
