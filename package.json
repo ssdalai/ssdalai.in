@@ -1,0 +1,16 @@
+{
+  "name": "ssdalai-portfolio",
+  "private": true,
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "activity": "node tools/activity.mjs",
+    "test": "node tools/check.mjs",
+    "print": "node tools/print.mjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/dm-sans": "^6.0.0",
+    "@fontsource/ibm-plex-mono": "^6.0.1",
+    "marked": "^18.4.4",
+    "playwright-core": "^1.60.0"
+  }
+}

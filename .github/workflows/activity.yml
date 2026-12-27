@@ -1,0 +1,30 @@
+name: Refresh public activity
+on:
+  schedule:
+    - cron: '32 3 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tools/activity.mjs', '.github/workflows/activity.yml']
+permissions:
+  contents: write
+concurrency: portfolio-activity
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: node tools/activity.mjs
+        env:
+          ACTIONS_REPO_TOKEN: ${{ github.token }}
+      - name: Update only the activity feed branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          if ! gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/activity" --silent; then
+            gh api "repos/$GITHUB_REPOSITORY/git/refs" -f ref=refs/heads/activity -f sha="$GITHUB_SHA" --silent
+          fi
+          sha=$(gh api "repos/$GITHUB_REPOSITORY/contents/activity.json?ref=activity" --jq .sha)
+          gh api -X PUT "repos/$GITHUB_REPOSITORY/contents/activity.json" -f branch=activity -f sha="$sha" -f message="Refresh public GitHub activity" -f content="$(base64 -w0 activity.json)" --silent
